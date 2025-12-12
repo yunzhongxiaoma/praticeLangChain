@@ -24,5 +24,8 @@ formatted_prompt = prompt_template.format_messages(
 )
 
 # 3. 结合模型调用
-response = llm.invoke(formatted_prompt)
-print("模板化调用结果：\n", response.content)
+# response = llm.invoke(formatted_prompt)
+# print("模板化调用结果：\n", response.content)
+print("流式调用结果：")
+for chunk in llm.stream(formatted_prompt):
+    print(chunk.content, end="", flush=True)

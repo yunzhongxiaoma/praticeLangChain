@@ -12,7 +12,7 @@ docs = [
 # 2. 文本分割（Indexes核心步骤之一）
 text_splitter = CharacterTextSplitter(
     chunk_size=100,  # 每个分片最大长度
-    chunk_overlap=10  # 分片重叠长度（保证上下文连续）
+    chunk_overlap=10  # 相邻块分片重叠长度（保证语意连贯）
 )
 split_docs = text_splitter.split_documents(docs)
 
